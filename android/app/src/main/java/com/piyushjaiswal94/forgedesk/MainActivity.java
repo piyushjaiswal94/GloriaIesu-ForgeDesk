@@ -35,17 +35,7 @@ public class MainActivity extends Activity {
                 } catch (Exception e) { return "{\"error\":\"Could not share brief.\"}"; }
             }
         },"ForgeNative");
-        android.widget.FrameLayout root=new android.widget.FrameLayout(this);
-        root.setBackgroundColor(0xff101a2a);
-        root.addView(web,new android.widget.FrameLayout.LayoutParams(-1,-1));
-        root.setOnApplyWindowInsetsListener((v,insets) -> {
-            if (Build.VERSION.SDK_INT>=30) {
-                android.graphics.Insets bars=insets.getInsets(android.view.WindowInsets.Type.systemBars() | android.view.WindowInsets.Type.displayCutout());
-                v.setPadding(bars.left,bars.top,bars.right,bars.bottom);
-            } else v.setPadding(insets.getSystemWindowInsetLeft(),insets.getSystemWindowInsetTop(),insets.getSystemWindowInsetRight(),insets.getSystemWindowInsetBottom());
-            return insets;
-        });
-        setContentView(root);
+        SystemBars.show(this, web);
         web.loadUrl("file:///android_asset/index.html");
     }
 }
