@@ -1,0 +1,9 @@
+node_modules/
+dist/
+artifacts/
+.gradle/
+**/build/
+local.properties
+*.xcuserstate
+xcuserdata/
+.DS_Store

@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data:">
+<title>ForgeDesk</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="brand"><img class="brandIcon" src="brand.svg" alt=""><div><strong>ForgeDesk</strong><small>Personal developer workspace</small></div></div><button id="settings">Local AI</button></header>
+<main>
+<section class="intro"><div class="eyebrow">DEVELOPMENT WORKSPACE</div><h1>Build, inspect and improve.</h1><p>Describe a change, review the proposed files, then run checks on your desktop.</p></section>
+<section class="panel"><h2>Workspace</h2><p id="workspace">No folder selected.</p>
+<div class="actions"><button id="choose" class="primary">Choose folder</button><button id="inspect">Inspect project</button><button id="devices">Connected devices</button></div></section>
+<section class="panel"><label for="prompt">Development request</label>
+<textarea id="prompt" rows="5" placeholder="Describe the app or fix you want, including target platforms and expected behavior."></textarea>
+<label for="contextFile" class="subLabel">Workspace file for context (optional)</label>
+<input id="contextFile" placeholder="src/example.js">
+<label for="doc" class="subLabel">Documentation URL (optional)</label>
+<input id="doc" placeholder="https://developer.android.com/...">
+<div class="actions"><button id="research">Read documentation</button><button id="propose" class="primary">Propose changes</button><button id="share">Export brief</button></div>
+<p id="researchStatus"></p></section>
+<section class="panel" id="proposal" hidden><h2>Review proposed files</h2><p id="summary"></p><div id="files"></div><div class="actions"><button id="apply" class="primary">Apply reviewed files</button></div></section>
+<section class="panel"><h2>Checks</h2><p>Build and test commands run code from the selected workspace. Each run requires confirmation.</p><div class="actions"><button id="test">Run tests</button><button id="build">Build project</button></div>
+<pre id="output" aria-live="polite">No checks run yet.</pre></section>
+<section class="panel" id="settingsPanel" hidden><h2>Local AI server</h2><p>Use an Ollama server on this computer. Project context is sent only when you request a proposal.</p>
+<label for="endpoint">Server URL</label><input id="endpoint" value="http://127.0.0.1:11434">
+<label for="model">Installed model</label><input id="model" list="modelList" placeholder="e.g. qwen2.5-coder:7b"><datalist id="modelList"></datalist><button id="refreshModels">Refresh models</button><p id="modelStatus" role="status"></p><div class="actions"><button id="saveSettings">Save settings</button></div></section>
+<div id="status" role="status" aria-live="polite"></div>
+<details class="studioInfo"><summary>Gloria Iesu Studio</summary>
+<img src="studio.svg" width="72" height="72" alt="Ivory and gold cross seal studio mark">
+<p>In GOD we trust</p>
+<h3>Mission</h3><p>Build useful, free technology inspired by the love of Jesus Christ.</p>
+<h3>Motto</h3><p><i>Soli Deo Gloria</i> — Glory to God alone.</p>
+<h3>Guiding verse</h3><p><i>“Freely you have received; freely give.”</i> — Matthew 10:8</p>
+<h3>Tagline</h3><p><b>Built with faith. Shared with love.</b></p>
+<h3>Our mission</h3><p><i>Freely you have received, freely give.</i><br>— Matthew 10:8</p>
+<ul><li>No ads</li><li>No subscriptions</li><li>No payments</li><li>Open-source principles</li><li>Respect for upstream creators</li><li>Technology built to serve people</li></ul>
+</details>
+</main><script src="app.js"></script></body></html>
