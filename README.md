@@ -26,3 +26,10 @@ Local model quality varies and generated code requires review. The app does not 
 ## Public beta
 
 This is a testing release. Report reproducible bugs through Issues and sensitive vulnerabilities through Security → Report a vulnerability. See [Privacy](PRIVACY.md), [Security](SECURITY.md) and [License](LICENSE).
+
+## Optional studio support
+
+All features remain free. Voluntary contributions help cover store registration, hosting and development.
+
+- [PayPal support](https://paypal.me/piyushjaiswal)
+- [India · UPI QR](https://piyushjaiswal94.github.io/GloriaIesu-Studio/#support) — Piyush Kumar, `piyushjaiswal@oksbi`

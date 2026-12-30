@@ -1,6 +1,7 @@
 package com.piyushjaiswal94.forgedesk;
 import android.app.Activity;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.webkit.JavascriptInterface;
@@ -19,7 +20,13 @@ public class MainActivity extends Activity {
         web.getSettings().setAllowContentAccess(false);
         web.getSettings().setAllowUniversalAccessFromFileURLs(false);
         web.setWebViewClient(new WebViewClient() {
-            @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return true; }
+            @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
+                Uri u=r.getUrl();
+                if (r.hasGesture() && "https".equals(u.getScheme()) && "paypal.me".equals(u.getHost()) && "/piyushjaiswal".equals(u.getPath())) {
+                    try { startActivity(new Intent(Intent.ACTION_VIEW,u)); } catch (android.content.ActivityNotFoundException ignored) {}
+                }
+                return true;
+            }
         });
         web.addJavascriptInterface(new Object() {
             @JavascriptInterface public String invoke(String action, String data) {

@@ -1,5 +1,5 @@
 "use strict";
-const {app,BrowserWindow,ipcMain,dialog} = require("electron");
+const {app,BrowserWindow,ipcMain,dialog,shell} = require("electron");
 const path=require("node:path"), fs=require("node:fs/promises"), os=require("node:os");
 const {execFile}=require("node:child_process");
 const {promisify}=require("node:util");
@@ -19,7 +19,10 @@ async function command(bin,args,cwd=root,timeout=600000) {
 function createWindow() {
   win=new BrowserWindow({width:1100,height:840,minWidth:400,minHeight:500,
     webPreferences:{preload:path.join(__dirname,"preload.cjs"),contextIsolation:true,nodeIntegration:false,sandbox:true}});
-  win.webContents.on("will-navigate",e=>e.preventDefault());
+  win.webContents.on("will-navigate",(e,url)=>{
+    e.preventDefault();
+    if (url==="https://paypal.me/piyushjaiswal") shell.openExternal(url);
+  });
   win.webContents.setWindowOpenHandler(()=>({action:"deny"}));
   win.loadFile(path.join(__dirname,"../shared/index.html"));
 }
